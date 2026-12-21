@@ -6,14 +6,15 @@ A smart and conversational **Text-to-SQL (NL2SQL)** engine built with **Google G
 - **Conversational Memory (Chat state)**: Remembers the context from previous interactions! If you ask "How many cheap products are there?" followed by "What are their names?", it understands the flow seamlessly.
 - **Schema-Aware Generation**: Automatically extracts and reads your SQLite table structures to craft highly accurate JOINs and subqueries.
 - **Security-First**: Integrated safety measures to prevent accidental data loss. It only permits strictly `SELECT` (read-only) operations and prevents `DROP`, `DELETE`, `UPDATE`, etc.
-- **Lightweight**: Uses `google-genai` SDK and completely runs in your terminal.
+- **Web Interface**: A lightweight Flask backend serves a chat-style web UI (`text_to_sql.html`, `styles.css`, `script.js`) that shows the generated SQL and the query results as a table.
+- **Lightweight**: Built on the `google-genai` SDK, Flask and SQLite — no external database server required.
 
 ## ⚙️ Installation & Usage
 
 ### 1. Clone the project
 ```bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd sql-text
+git clone https://github.com/YunusNakkas/Text-to-SQL-AI.git
+cd Text-to-SQL-AI
 ```
 
 ### 2. Set Up Virtual Environment
@@ -33,5 +34,16 @@ GEMINI_API_KEY=your_api_key_here
 ### 4. Run the App
 ```bash
 python3 main.py
+```
+Then open **http://127.0.0.1:5001** in your browser.
+
+## 🗂️ Project Structure
+```
+Text-to-SQL-AI/
+├── main.py                 # Flask server: schema extraction, Gemini chat session, safe SQL execution
+├── text_to_sql.html        # Chat UI
+├── styles.css / script.js  # UI styling and client logic (calls POST /api/generate)
+├── Chinook_Sqlite.sqlite   # Sample database
+└── requirements.txt
 ```
 *Currently configured to query the famous sample `Chinook_Sqlite.sqlite` music store database. To use your own database, simply modify the `DB_FILE` variable in `main.py`.*
